@@ -177,7 +177,7 @@ export default class TypedNoteWorkflowsPlugin extends Plugin {
                 this.noteTypeService,
                 this.frontmatterService,
                 async options => {
-                    this.settings.typeAssignment = { ...options };
+                    this.settings.noteTypeAssignment = { ...options };
                     await this.saveSettings();
                 }
             ),
@@ -286,17 +286,11 @@ export default class TypedNoteWorkflowsPlugin extends Plugin {
     }
 
     async loadSettings(): Promise<void> {
-        // Normalize the legacy key once; consumers and subsequent saves use the new key.
-        const { objectSortDirection: legacySortDirection, ...loaded } = await this.loadData() ?? {};
-        const savedSortDirection: unknown = loaded.typedNoteSortDirection;
-        const typedNoteSortDirection = savedSortDirection === "asc" || savedSortDirection === "desc"
-            ? savedSortDirection
-            : legacySortDirection === "asc" || legacySortDirection === "desc"
-                ? legacySortDirection : DEFAULT_SETTINGS.typedNoteSortDirection;
-        this.settings = Object.assign({}, DEFAULT_SETTINGS, loaded, { typedNoteSortDirection });
-        this.settings.typeAssignment = {
-            ...DEFAULT_SETTINGS.typeAssignment,
-            ...loaded?.typeAssignment,
+        const loaded = await this.loadData();
+        this.settings = Object.assign({}, DEFAULT_SETTINGS, loaded);
+        this.settings.noteTypeAssignment = {
+            ...DEFAULT_SETTINGS.noteTypeAssignment,
+            ...loaded?.noteTypeAssignment,
         };
 
         // Ensure nested objects are properly merged

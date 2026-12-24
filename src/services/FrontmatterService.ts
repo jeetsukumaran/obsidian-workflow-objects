@@ -80,9 +80,9 @@ export class FrontmatterService {
         const schemaSignature = this.noteTypeService.schemaSignature(file);
         const noteTypeField = this.noteTypeService.getNoteTypeFieldName();
         const input = { ...original, ...edits };
-        const resolution = await this.noteTypeService.resolveNoteSchema(file, { ...input, [noteTypeField]: options.targetType }, destination);
+        const resolution = await this.noteTypeService.resolveNoteSchema(file, { ...input, [noteTypeField]: options.targetNoteType }, destination);
         if (!resolution.schemaComplete || !resolution.noteTypeInfo) {
-            throw new Error(resolution.issues.join("; ") || `No field schema available for note type "${options.targetType}"`);
+            throw new Error(resolution.issues.join("; ") || `No field schema available for note type "${options.targetNoteType}"`);
         }
         const { noteTypeInfo, protectedFields } = resolution;
         const titleField = this.settings.fields.title;
@@ -96,7 +96,7 @@ export class FrontmatterService {
             const remove = removeField(key, Object.prototype.hasOwnProperty.call(edits, key) ? edits[key] : value);
             if (remove) removed++;
             return !remove;
-        }).map(([key]): [string, unknown] => [key, key === noteTypeField ? options.targetType
+        }).map(([key]): [string, unknown] => [key, key === noteTypeField ? options.targetNoteType
             : key === titleField && suppliedTitle !== undefined ? suppliedTitle : input[key]]);
         const frontmatter: Record<string, unknown> = Object.fromEntries(retained);
         const defaults = options.addMissingFields ? new Map(noteTypeInfo.fieldDefaults) : new Map<string, unknown>();
@@ -104,7 +104,7 @@ export class FrontmatterService {
             if (!Object.prototype.hasOwnProperty.call(original, key) && !removeField(key, value)) defaults.set(key, value);
         }
         if (suppliedTitle !== undefined) defaults.set(titleField, suppliedTitle);
-        defaults.set(noteTypeField, options.targetType);
+        defaults.set(noteTypeField, options.targetNoteType);
         const mode = options.sortMode === "none" ? options.newFieldsPosition : options.sortMode;
         const added = this.insertFields(frontmatter, defaults, noteTypeInfo.fieldOrder, mode);
         return { sourcePath: file.path, original, frontmatter, added, removed, schemaSignature };

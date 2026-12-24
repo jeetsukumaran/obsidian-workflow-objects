@@ -23,7 +23,7 @@ export class TypedNoteAssignmentDraft {
     constructor(app: App, private file: TFile, private settings: TypedNoteWorkflowsSettings,
         private noteTypes: NoteTypeService, private metadata: FrontmatterService, private options: NoteTypeAssignmentOptions) {
         this.sourcePath = file.path;
-        this.noteTypeName = options.targetType;
+        this.noteTypeName = options.targetNoteType;
         this.fieldService = new TypedNoteFieldService(app, [], field => noteTypes.getDateFormat(field), new Date(), file.path);
         this.updates = new TypedNoteUpdateService(app, settings, noteTypes, metadata);
     }

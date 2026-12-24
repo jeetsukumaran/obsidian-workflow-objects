@@ -43,7 +43,7 @@ for (const source of ["none", "fileclass", "metadata-menu"]) {
 }
 
 test("automatic source prefers FileClass; explicit selection and standalone remain independent", async () => {
-    const env = await assignmentHost({ source: "fileclass", providerSettings: { fileClassAlias: "kind" }, settings: { typesPath: null } });
+    const env = await assignmentHost({ source: "fileclass", providerSettings: { fileClassAlias: "kind" }, settings: { noteTypesPath: null } });
     env.app.plugins.plugins["metadata-menu"] = { settings: { classFilesPath: "old-types/", fileClassAlias: "legacy" } };
     assert.equal(env.plugin.noteTypeService.getSource(), "fileclass");
     assert.equal(env.plugin.noteTypeService.getNoteTypeFieldName(), "kind");
@@ -52,10 +52,10 @@ test("automatic source prefers FileClass; explicit selection and standalone rema
     assert.equal(env.plugin.noteTypeService.getNoteTypesPath(), "old-types");
     assert.equal(env.plugin.noteTypeService.getNoteTypeFieldName(), "legacy");
     env.plugin.settings.schemaSource = "standalone";
-    assert.equal(env.plugin.noteTypeService.getNoteTypesPath(), "system/schema/content-types");
+    assert.equal(env.plugin.noteTypeService.getNoteTypesPath(), "system/schema/note-types");
     assert.equal(env.plugin.noteTypeService.getNoteTypeFieldName(), "fileClass");
-    env.plugin.settings.fields.type = "manual";
-    env.plugin.settings.typesPath = "custom/";
+    env.plugin.settings.fields.noteType = "manual";
+    env.plugin.settings.noteTypesPath = "custom/";
     assert.equal(env.plugin.noteTypeService.getNoteTypeFieldName(), "manual");
     assert.equal(env.plugin.noteTypeService.getNoteTypesPath(), "custom");
     await env.plugin.saveSettings();
@@ -96,7 +96,7 @@ test("all insertion modes recognize name and legacy ID orders", async () => {
 });
 
 test("nested class folders are listed and assigned using their relative class names", async () => {
-    const env = await assignmentHost({ source: "fileclass", schemas: { "work/project": schema("title") }, options: { ...noMove, targetType: "work/project" } });
+    const env = await assignmentHost({ source: "fileclass", schemas: { "work/project": schema("title") }, options: { ...noMove, targetNoteType: "work/project" } });
     assert.deepEqual(env.plugin.noteTypeService.getAvailableNoteTypeNames(), ["work/project"]);
     await env.assign();
     assert.equal(env.frontmatter.fileClass, "work/project");
@@ -185,7 +185,7 @@ test("bulk reassignment shares destination schema handling and never cleans agai
         schemas: { old: schema("oldValue"), parent: schema("inherited"), project: { extends: "parent", fields: [] },
             destination: { ...schema("destinationValue"), filesPaths: ["content/project"] } },
     });
-    env.classes.BulkAssignNoteTypeModal.prototype.openAndGetValue = async () => ({ targetType: "project", directory: "inbox", recursive: true,
+    env.classes.BulkAssignNoteTypeModal.prototype.openAndGetValue = async () => ({ targetNoteType: "project", directory: "inbox", recursive: true,
         includePattern: "", excludePattern: "", runClean: true, cleanMode: "strict", runSort: true, sortMode: "schema", runReshelve: true });
     env.classes.BulkAssignPreviewModal.prototype.openAndGetValue = async () => ({ selectedFiles: [env.file] });
     await env.plugin.commands.get("bulk-assign-note-type").callback();

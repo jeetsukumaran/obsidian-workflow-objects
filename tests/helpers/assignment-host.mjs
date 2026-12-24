@@ -65,7 +65,7 @@ export async function assignmentHost({
     generateLink = (target, sourcePath, _subpath, alias) => `[[${target.path.replace(/\.md$/, "")}${alias ? `|${alias}` : ""}]]`,
 } = {}) {
     const notices = [], errors = [], writes = [], renames = [], folders = [], saves = [], modals = [], created = [], opened = [];
-    let saved = { typesPath: "types", typeAssignment: { targetType: "project", ...options }, ...settings };
+    let saved = { noteTypesPath: "types", noteTypeAssignment: { targetNoteType: "project", ...options }, ...settings };
     let current = clone(frontmatter);
     const body = "# Body\n\nKeep this text and [[link]].\n";
     class TFile {

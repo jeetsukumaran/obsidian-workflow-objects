@@ -113,12 +113,12 @@ test("all submitted choices survive saving and plugin reload", async () => {
     dialog.click("Review fields");
     await dialog.completion;
     const expected = {
-        targetType: "old", updateFileLocation: false, autoRename: false, autoReshelve: false,
+        targetNoteType: "old", updateFileLocation: false, autoRename: false, autoReshelve: false,
         addMissingFields: false, removeFields: "never", sortMode: "none", newFieldsPosition: "prepend",
     };
-    assert.deepEqual(env.saved.typeAssignment, expected);
+    assert.deepEqual(env.saved.noteTypeAssignment, expected);
     await env.reload();
-    assert.deepEqual(env.plugin.settings.typeAssignment, expected);
+    assert.deepEqual(env.plugin.settings.noteTypeAssignment, expected);
     const reopened = env.open();
     assert.equal(reopened.control("New note type").value, "old");
     assert.equal(reopened.control("New fields").value, "prepend");
@@ -128,13 +128,13 @@ test("all submitted choices survive saving and plugin reload", async () => {
     await reopened.completion;
 });
 
-test("older settings receive independent assignment defaults without sharing mutable objects", async () => {
-    const env = await assignmentHost({ settings: { typeAssignment: undefined, fields: { type: "kind" } } });
+test("partial settings receive independent assignment defaults without sharing mutable objects", async () => {
+    const env = await assignmentHost({ settings: { noteTypeAssignment: undefined, fields: { noteType: "kind" } } });
     const other = await assignmentHost();
-    assert.equal(env.plugin.settings.typeAssignment.removeFields, "empty");
-    env.plugin.settings.typeAssignment.removeFields = "all";
-    assert.equal(other.plugin.settings.typeAssignment.removeFields, "empty");
-    assert.equal(env.plugin.settings.fields.type, "kind");
+    assert.equal(env.plugin.settings.noteTypeAssignment.removeFields, "empty");
+    env.plugin.settings.noteTypeAssignment.removeFields = "all";
+    assert.equal(other.plugin.settings.noteTypeAssignment.removeFields, "empty");
+    assert.equal(env.plugin.settings.fields.noteType, "kind");
 });
 
 test("cancel discards dialog edits and leaves remembered settings unchanged", async () => {
@@ -149,7 +149,7 @@ test("cancel discards dialog edits and leaves remembered settings unchanged", as
 });
 
 test("a removed remembered type falls back to the current available type", async () => {
-    const env = await assignmentHost({ options: { targetType: "deleted" } });
+    const env = await assignmentHost({ options: { targetNoteType: "deleted" } });
     const dialog = env.open();
     assert.equal(dialog.control("New note type").value, "old");
     dialog.click("Cancel");
@@ -159,7 +159,7 @@ test("a removed remembered type falls back to the current available type", async
 test("custom note type aliases are assigned and protected from removal", async () => {
     const env = await assignmentHost({
         frontmatter: { kind: "old", title: "Keep title" },
-        settings: { fields: { type: "kind", title: "title" } },
+        settings: { fields: { noteType: "kind", title: "title" } },
         options: { removeFields: "all", updateFileLocation: false },
     });
     await env.assign();

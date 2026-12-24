@@ -73,7 +73,7 @@ selection consistently chooses Fileclass.
 
 ## Installation
 
-When the renamed release is available in the community plugin directory:
+When available in the community plugin directory:
 
 1. In Obsidian, open **Settings → Community plugins → Browse**.
 2. Search for **Typed Note Workflows** and install.
@@ -81,8 +81,6 @@ When the renamed release is available in the community plugin directory:
 
 **Manual installation:** download `main.js`, `manifest.json`, and `styles.css` from the [latest release](https://github.com/jeetsukumaran/obsidian-typed-note-workflows/releases/latest) and copy them to `.obsidian/plugins/typed-note-workflows/` inside your vault.
 
-**Existing installations:** follow the [migration guide](MIGRATION.md) to retain
-settings and remap saved commands when changing the plugin directory and ID.
 The directory above assumes the default `.obsidian` configuration directory.
 
 ---
@@ -413,7 +411,7 @@ the complete frontmatter; unsorted insertion arranges only new fields in schema
 order at the selected end.
 
 Click **Review fields** to save every option, including the selected note type, in
-`data.json` under `typeAssignment`. These choices are restored after restarting
+`data.json` under `noteTypeAssignment`. These choices are restored after restarting
 Obsidian, even if you subsequently cancel the field editor. Cancelling the options
 dialog discards its changes. If the
 remembered note type is no longer available, the dialog selects the current note type
@@ -500,7 +498,7 @@ Closes all open tabs except one and collapses the file explorer. A quick reset t
 |---|---|---|
 | **Schema source** | Automatic (Fileclass, then Metadata Menu, then standalone), or select a source explicitly. | Automatic |
 | **Note types path** | Vault folder containing note type definitions. Each definition is a Markdown note. Leave empty to read from the selected integration. | *(auto)* |
-| **Fallback note types path** | Standalone schema folder when no Note types path is set. | `system/schema/content-types` |
+| **Fallback note types path** | Standalone schema folder when no Note types path is set. | `system/schema/note-types` |
 
 ### Field names
 
@@ -526,8 +524,8 @@ Pre-filled defaults for the *Create typed note catalog* dialog, overridable at c
 
 | Setting | Description | Default |
 |---|---|---|
-| **Catalog directory** | Vault folder for new `.base` catalog files. Use `{{ content-type }}` to insert the note type name. Leave blank for vault root. | *(root)* |
-| **Catalog filename** | Filename template for new catalog files. | `{{ content-type }}.base` |
+| **Catalog directory** | Vault folder for new `.base` catalog files. Use `{{ note-type }}` to insert the note type name. Leave blank for vault root. | *(root)* |
+| **Catalog filename** | Filename template for new catalog files. | `{{ note-type }}.base` |
 | **Remap field names to display names** | Automatically convert schema field names to sentence-case column headers in catalogs. | On |
 | **Include "date created" column** | Add a `file.ctime` column to new catalogs, with configurable display name. | On / `Date file created` |
 | **Include "date modified" column** | Add a `file.mtime` column to new catalogs, with configurable display name. | On / `Date file modified` |

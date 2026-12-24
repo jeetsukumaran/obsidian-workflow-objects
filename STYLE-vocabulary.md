@@ -29,9 +29,18 @@ Use **note** for any Markdown note, including an unclassified note receiving its
 
 Use the full phrase **note type** in command names, control labels, and domain-specific class and function names. Within an explanation already discussing note types, **type** may refer back to that concept when unambiguous. Within `NoteTypeService` or another explicitly named note-type class, short methods such as `rename` and ordinary local names remain valid.
 
-Do not use object, workflow object, typed object, workflow note, content type, or misspellings of those terms as alternate names for a typed note or note type. Do not use `TypedNoteType` for a note type. A type of typed note is a `NoteType`.
+Use these terms consistently rather than introducing alternate domain names. A type of typed note is a `NoteType`.
 
-## Technical terms and stable data
+## Settings and templates
+
+Settings use the same vocabulary as source identifiers: `noteTypesPath`,
+`noteTypesPathFallback`, `fields.noteType`, `noteTypeAssignment`,
+`targetNoteType`, and `typedNoteSortDirection`.
+
+Catalog templates use `{{ note-type }}` for the selected note type name. The
+default standalone schema folder is `system/schema/note-types`.
+
+## Technical terms
 
 The domain vocabulary does not rename language constructs, schema formats, integrations, or user data:
 
@@ -39,17 +48,11 @@ The domain vocabulary does not rename language constructs, schema formats, integ
 - Schema field types `Object` and `ObjectList`, and their normalized `object`/`objectlist` forms, describe structured metadata. Preserve them and their validation messages. They do not mean typed notes.
 - Schema property `type` describes a field type. Integration keys such as `fileClass`, `fileClassAlias`, and `sourceType` retain the external format's spelling.
 - Fileclass and Metadata Menu class terminology remains valid when explaining their APIs, schema files, inheritance, or bindings. Explain the corresponding project concept as a note type where useful.
-- Existing serialized keys without obsolete object terminology, including `typesPath`, `typesPathFallback`, `fields.type`, `typeAssignment`, and `targetType`, remain stable. Their UI labels use note-type terminology. Do not rename these keys merely to change prose.
-- The legacy `objectSortDirection` key is accepted only by settings migration and its regression fixtures. Current settings and consumers use `typedNoteSortDirection`.
-- User properties, note type values, filenames, folders, templates, `content-type` placeholders, and examples such as `workflow-effort` are data. Do not rewrite them as branding.
+- User properties, note type values, filenames, folders, templates, and examples such as `workflow-effort` are data. Do not rewrite users' data as branding.
 - Third-party dependencies and upstream API identifiers retain their published names.
-
-Old product, command, and symbol names may appear in explicit migration instructions and historical before/after inventories. They must not remain as current product branding or domain aliases.
 
 ## Applying the vocabulary
 
 Rename a declaration together with its file, imports, re-exports, callers, tests, and documentation references. Update DOM producers and matching CSS selectors together. Use the field-type distinction when reviewing search results; a blanket replacement of `Object` or `type` is invalid.
 
-Settings normalization belongs in `TypedNoteWorkflowsPlugin.loadSettings`; navigation and the settings tab consume the normalized settings. Do not add separate legacy-key fallbacks to those consumers. The settings migration tests must preserve old preferences through load, save, reload, and navigation.
-
-Vocabulary changes must preserve schema interpretation, note contents, field values, creation, assignment, navigation, and relocation behavior. Run the affected behavioral tests and production build. Document any change to serialized settings or command IDs in [the migration guide](MIGRATION.md).
+Vocabulary changes must preserve schema interpretation, note contents, field values, creation, assignment, navigation, and relocation behavior. Run the affected behavioral tests and production build.

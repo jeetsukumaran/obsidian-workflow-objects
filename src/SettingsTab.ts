@@ -65,9 +65,9 @@ export class TypedNoteWorkflowsSettingTab extends PluginSettingTab {
             .addText((text) =>
                 text
                     .setPlaceholder("")
-                    .setValue(this.plugin.settings.typesPath || "")
+                    .setValue(this.plugin.settings.noteTypesPath || "")
                     .onChange(async (value) => {
-                        this.plugin.settings.typesPath = value || null;
+                        this.plugin.settings.noteTypesPath = value || null;
                         await this.plugin.saveSettings();
                     })
             );
@@ -76,15 +76,15 @@ export class TypedNoteWorkflowsSettingTab extends PluginSettingTab {
             .setName("Fallback note types path")
             .setDesc(
                 "Folder used for standalone schemas when no note types path is set. " +
-                "Defaults to '" + DEFAULT_SETTINGS.typesPathFallback + "'."
+                "Defaults to '" + DEFAULT_SETTINGS.noteTypesPathFallback + "'."
             )
             .addText((text) =>
                 text
-                    .setPlaceholder(DEFAULT_SETTINGS.typesPathFallback)
-                    .setValue(this.plugin.settings.typesPathFallback)
+                    .setPlaceholder(DEFAULT_SETTINGS.noteTypesPathFallback)
+                    .setValue(this.plugin.settings.noteTypesPathFallback)
                     .onChange(async (value) => {
-                        this.plugin.settings.typesPathFallback =
-                            value || DEFAULT_SETTINGS.typesPathFallback;
+                        this.plugin.settings.noteTypesPathFallback =
+                            value || DEFAULT_SETTINGS.noteTypesPathFallback;
                         await this.plugin.saveSettings();
                     })
             );
@@ -93,7 +93,7 @@ export class TypedNoteWorkflowsSettingTab extends PluginSettingTab {
         new Setting(containerEl).setName("Field names").setHeading();
 
         const resolvedNoteTypeField = this.plugin.noteTypeService.getNoteTypeFieldName();
-        const noteTypeFieldDesc = this.plugin.settings.fields.type
+        const noteTypeFieldDesc = this.plugin.settings.fields.noteType
             ? "Frontmatter field that identifies the note type. " +
               "Used by navigation, reshelving, and opening notes by note type."
             : "Frontmatter field that identifies the note type. " +
@@ -106,9 +106,9 @@ export class TypedNoteWorkflowsSettingTab extends PluginSettingTab {
             .addText((text) =>
                 text
                     .setPlaceholder(resolvedNoteTypeField)
-                    .setValue(this.plugin.settings.fields.type)
+                    .setValue(this.plugin.settings.fields.noteType)
                     .onChange(async (value) => {
-                        this.plugin.settings.fields.type = value.trim();
+                        this.plugin.settings.fields.noteType = value.trim();
                         await this.plugin.saveSettings();
                         this.display();
                     })
@@ -253,7 +253,7 @@ export class TypedNoteWorkflowsSettingTab extends PluginSettingTab {
         catalogDesc.createEl("span", {
             text:
                 "Default paths used when creating a new typed note catalog (.base file). " +
-                "Use {{ content-type }} in LiquidJS syntax to insert the selected note type name.",
+                "Use {{ note-type }} in LiquidJS syntax to insert the selected note type name.",
         });
 
         new Setting(containerEl)
@@ -262,7 +262,7 @@ export class TypedNoteWorkflowsSettingTab extends PluginSettingTab {
                 "Vault folder where catalog files are created. " +
                 "Leave empty to place catalogs in the vault root. " +
                 "Folders are created automatically as needed. " +
-                "Use {{ content-type }} in LiquidJS syntax to insert the note type name."
+                "Use {{ note-type }} in LiquidJS syntax to insert the note type name."
             )
             .addText((text) =>
                 text
@@ -278,7 +278,7 @@ export class TypedNoteWorkflowsSettingTab extends PluginSettingTab {
             .setName("Catalog filename")
             .setDesc(
                 "Filename template for new catalog files (must end with .base). " +
-                "Example: 'catalog.{{ content-type }}.base'."
+                "Example: 'catalog.{{ note-type }}.base'."
             )
             .addText((text) =>
                 text

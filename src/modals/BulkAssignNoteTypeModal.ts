@@ -6,7 +6,7 @@ import { TypedNoteWorkflowsSettings } from "../types";
  */
 export interface BulkAssignNoteTypeOptions {
     /** The note type name to write into the note type field of every matched file */
-    targetType: string;
+    targetNoteType: string;
     /** Vault-relative directory to operate on ("" = root) */
     directory: string;
     /** Whether to recurse into subdirectories */
@@ -52,7 +52,7 @@ export class BulkAssignNoteTypeModal extends Modal {
     ) {
         super(app);
         this.options = {
-            targetType: noteTypeNames[0] ?? "",
+            targetNoteType: noteTypeNames[0] ?? "",
             directory: "",
             recursive: true,
             includePattern: "",
@@ -84,8 +84,8 @@ export class BulkAssignNoteTypeModal extends Modal {
                 for (const name of this.noteTypeNames) {
                     dd.addOption(name, name);
                 }
-                dd.setValue(this.options.targetType).onChange((v) => {
-                    this.options.targetType = v;
+                dd.setValue(this.options.targetNoteType).onChange((v) => {
+                    this.options.targetNoteType = v;
                 });
             });
 
@@ -250,7 +250,7 @@ export class BulkAssignNoteTypeModal extends Modal {
                     .setButtonText("Preview →")
                     .setCta()
                     .onClick(() => {
-                        if (!this.options.targetType) {
+                        if (!this.options.targetNoteType) {
                             this.showError("Please select a note type.");
                             return;
                         }

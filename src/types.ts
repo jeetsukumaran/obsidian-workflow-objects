@@ -7,9 +7,9 @@ export interface TypedNoteWorkflowsSettings {
     /** Auto prefers FileClass, then Metadata Menu, then standalone schemas. */
     schemaSource: "auto" | "fileclass" | "metadata-menu" | "standalone";
     /** Path to note type definitions (null = read from the selected integration). */
-    typesPath: string | null;
+    noteTypesPath: string | null;
     /** Standalone schema folder when no explicit path is set. */
-    typesPathFallback: string;
+    noteTypesPathFallback: string;
     /** Frontmatter field names */
     fields: FieldNames;
     /** Wrap around when navigating */
@@ -33,10 +33,10 @@ export interface TypedNoteWorkflowsSettings {
     /** Sort direction for typed note lists (files matching a note type) */
     typedNoteSortDirection: "asc" | "desc";
     /** Default directory template for new typed note catalogs.
-     *  Use {{ content-type }} in LiquidJS syntax as a placeholder for the note type name. */
+     *  Use {{ note-type }} in LiquidJS syntax as a placeholder for the note type name. */
     catalogDir: string;
     /** Default filename template for new typed note catalogs.
-     *  Use {{ content-type }} in LiquidJS syntax as a placeholder for the note type name. */
+     *  Use {{ note-type }} in LiquidJS syntax as a placeholder for the note type name. */
     catalogFilename: string;
     /** Whether to register sentence-case displayNames for all schema fields by default */
     catalogRemapDisplayNames: boolean;
@@ -45,12 +45,12 @@ export interface TypedNoteWorkflowsSettings {
     /** Configuration for the auto-appended file.mtime column */
     catalogMtimeField: CatalogTimestampField;
     /** Last submitted options for assigning a note to a different note type. */
-    typeAssignment: NoteTypeAssignmentOptions;
+    noteTypeAssignment: NoteTypeAssignmentOptions;
 }
 
 /** Options remembered by the note type assignment dialog. */
 export interface NoteTypeAssignmentOptions {
-    targetType: string;
+    targetNoteType: string;
     updateFileLocation: boolean;
     autoRename: boolean;
     autoReshelve: boolean;
@@ -74,7 +74,7 @@ export interface CatalogTimestampField {
  * Field name configuration
  */
 export interface FieldNames {
-    type: string;
+    noteType: string;
     title: string;
 }
 
@@ -177,10 +177,10 @@ export interface CleanupStats {
  */
 export const DEFAULT_SETTINGS: TypedNoteWorkflowsSettings = {
     schemaSource: "auto",
-    typesPath: null,
-    typesPathFallback: "system/schema/content-types",
+    noteTypesPath: null,
+    noteTypesPathFallback: "system/schema/note-types",
     fields: {
-        type: "",
+        noteType: "",
         title: "title",
     },
     wrapAround: true,
@@ -198,12 +198,12 @@ export const DEFAULT_SETTINGS: TypedNoteWorkflowsSettings = {
     defaultFieldSort: "schema",
     typedNoteSortDirection: "desc",
     catalogDir: "",
-    catalogFilename: "{{ content-type }}.base",
+    catalogFilename: "{{ note-type }}.base",
     catalogRemapDisplayNames: true,
     catalogCtimeField: { enabled: true, displayName: "Date file created" },
     catalogMtimeField: { enabled: true, displayName: "Date file modified" },
-    typeAssignment: {
-        targetType: "",
+    noteTypeAssignment: {
+        targetNoteType: "",
         updateFileLocation: true,
         autoRename: true,
         autoReshelve: true,

@@ -128,7 +128,7 @@ test("vault curation also prompts before reshelving a note without a title", asy
 function startAssignment(env, bulk) {
     if (!bulk) return env.assign();
     env.classes.BulkAssignNoteTypeModal.prototype.openAndGetValue = async () => ({
-        targetType: "project", directory: "inbox", recursive: true, includePattern: "", excludePattern: "",
+        targetNoteType: "project", directory: "inbox", recursive: true, includePattern: "", excludePattern: "",
         runClean: true, cleanMode: "strict", runSort: true, sortMode: "schema", runReshelve: true,
     });
     env.classes.BulkAssignPreviewModal.prototype.openAndGetValue = async () => ({ selectedFiles: [env.file] });

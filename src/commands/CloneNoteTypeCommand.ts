@@ -54,8 +54,8 @@ export async function cloneNoteType(
         if (!result) return;
 
         // ── Step 3: create the new fileClass file ─────────────────────────
-        const typesPath = noteTypeService.getNoteTypesPath();
-        const newFilePath = `${typesPath}/${result.newName}.md`;
+        const noteTypesPath = noteTypeService.getNoteTypesPath();
+        const newFilePath = `${noteTypesPath}/${result.newName}.md`;
 
         // Guard against race-condition or stale existingNames list
         const alreadyExists = app.vault.getAbstractFileByPath(newFilePath);
@@ -64,7 +64,7 @@ export async function cloneNoteType(
             return;
         }
 
-        await ensureFolderExists(app, typesPath);
+        await ensureFolderExists(app, noteTypesPath);
 
         // Create the file with empty frontmatter; MM convention is "---\n---"
         const newFile = await app.vault.create(newFilePath, "---\n---\n");

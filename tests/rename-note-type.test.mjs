@@ -103,7 +103,7 @@ async function host({ source = "none", settings = {}, providerSettings = {}, fil
 for (const source of ["none", "fileclass", "metadata-menu"]) {
     test(`${source}: registered rename command migrates schema, every declaration, and settings`, async () => {
         const env = await host({ source, providerSettings: { globalFileClass: "old", fileClassQueries: [{ id: "q", fileClassName: "old", query: "dv.pages()" }] },
-            settings: { typeAssignment: { targetType: "old" }, pathMappings: [["^old$", "same/folder"], ["^(.+)$", "content/$1"]], filenameMappings: [["^old$", "{{ title }}"]] },
+            settings: { noteTypeAssignment: { targetNoteType: "old" }, pathMappings: [["^old$", "same/folder"], ["^(.+)$", "content/$1"]], filenameMappings: [["^old$", "{{ title }}"]] },
             files: {
                 "types/child.md": { extends: "old", fields: [] },
                 "types/parent.md": { fields: [], savedViews: [{ name: "old", children: ["old", "other"], filters: "old" }] },
@@ -128,7 +128,7 @@ for (const source of ["none", "fileclass", "metadata-menu"]) {
         assert.ok(!env.writes.includes("other/unchanged.md"));
         assert.ok(!env.writes.includes("no-type.md"));
         for (const text of env.texts.values()) assert.ok(text.endsWith(body));
-        assert.equal(env.saved.typeAssignment.targetType, "new");
+        assert.equal(env.saved.noteTypeAssignment.targetNoteType, "new");
         assert.deepEqual(env.saved.pathMappings, [["^new$", "same/folder"], ["^(.+)$", "content/$1"]]);
         assert.deepEqual(env.saved.filenameMappings, [["^new$", "{{ title }}"]]);
         if (env.provider) {
@@ -144,7 +144,7 @@ for (const source of ["none", "fileclass", "metadata-menu"]) {
 }
 
 test("configured alias and local override both migrate, using fresh content", async () => {
-    const env = await host({ source: "fileclass", providerSettings: { fileClassAlias: "kind" }, settings: { fields: { type: "foo" } },
+    const env = await host({ source: "fileclass", providerSettings: { fileClassAlias: "kind" }, settings: { fields: { noteType: "foo" } },
         files: { "notes/one.md": { foo: "old", kind: ["old", "second"], fileClass: "old" } } });
     env.app.metadataCache.getFileCache = () => ({ frontmatter: {} });
     const dialog = await env.open(); await dialog.submit(); await dialog.done;
@@ -153,7 +153,7 @@ test("configured alias and local override both migrate, using fresh content", as
 
 test("schema folder override leaves a different backend's names and configuration alone", async () => {
     const env = await host({ source: "fileclass", providerSettings: { classFilesPath: "other-types/", fileClassAlias: "kind", globalFileClass: "old" },
-        settings: { fields: { type: "foo" } }, files: { "notes/one.md": { foo: "old", kind: "old" } } });
+        settings: { fields: { noteType: "foo" } }, files: { "notes/one.md": { foo: "old", kind: "old" } } });
     const dialog = await env.open(); await dialog.submit(); await dialog.done;
     assert.deepEqual(env.read("notes/one.md"), { foo: "new", kind: "old" });
     assert.equal(env.provider.settings.globalFileClass, "old");
@@ -213,11 +213,11 @@ test("failure in a later note restores earlier metadata and schema filename", as
 test("backend save failure restores both backends' live settings and persisted settings", async () => {
     for (const source of ["fileclass", "metadata-menu"]) {
         const hooks = { saveProvider() { delete hooks.saveProvider; throw new Error("Settings write failed"); } };
-        const env = await host({ source, hooks, settings: { typeAssignment: { targetType: "old" } }, providerSettings: { globalFileClass: "old", fileClassQueries: [{ fileClassName: "old" }] } });
+        const env = await host({ source, hooks, settings: { noteTypeAssignment: { targetNoteType: "old" } }, providerSettings: { globalFileClass: "old", fileClassQueries: [{ fileClassName: "old" }] } });
         const dialog = await env.open(); await dialog.submit();
         assert.match(dialog.modal.status.text, /Settings write failed.*rolled back/);
         env.assertOriginal();
-        assert.equal(env.saved.typeAssignment.targetType, "old");
+        assert.equal(env.saved.noteTypeAssignment.targetNoteType, "old");
         assert.equal(env.provider.settings.globalFileClass, "old");
         assert.equal(env.providerSaves.at(-1).globalFileClass, "old");
         if (source === "metadata-menu") assert.equal(env.provider.settings.fileClassQueries[0].fileClassName, "old");

@@ -106,7 +106,7 @@ async function fixture({
     };
     class Plugin {
         constructor() { this.app = app; this.commands = new Map(); }
-        async loadData() { return { typesPath: "types", ...settings }; }
+        async loadData() { return { noteTypesPath: "types", ...settings }; }
         async saveData() {}
         addCommand(command) {
             assert.equal(this.commands.has(command.id), false, "command IDs must be unique");
@@ -232,7 +232,7 @@ test("only schema declarations provide fields, even when presets contain the sam
 
 test("uses configured note type aliases and updated settings", async () => {
     const env = await fixture({ frontmatter: { kind: "article" } });
-    env.plugin.settings.fields.type = "kind";
+    env.plugin.settings.fields.noteType = "kind";
     await env.plugin.saveSettings();
     await env.run(commands[2][0]);
     assert.equal(env.frontmatter.author, "");

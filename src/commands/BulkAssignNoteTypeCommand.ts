@@ -63,21 +63,21 @@ export async function bulkAssignNoteType(
     const previewModal = new BulkAssignPreviewModal(
         app,
         entries,
-        opts.targetType
+        opts.targetNoteType
     );
     const previewResult = await previewModal.openAndGetValue();
     if (!previewResult || previewResult.selectedFiles.length === 0) return;
 
     // ── Step 6: execute ───────────────────────────────────────────────────────
     new Notice(
-        `Assigning note type "${opts.targetType}" to ` +
+        `Assigning note type "${opts.targetNoteType}" to ` +
             `${previewResult.selectedFiles.length} file(s)…`
     );
 
     const totals = { assigned: 0, cleaned: 0, sorted: 0, reshelved: 0, skipped: 0, errors: 0 };
 
     const options: NoteTypeAssignmentOptions = {
-        targetType: opts.targetType,
+        targetNoteType: opts.targetNoteType,
         updateFileLocation: opts.runReshelve,
         autoRename: true,
         autoReshelve: true,

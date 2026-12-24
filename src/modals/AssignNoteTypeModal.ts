@@ -28,7 +28,7 @@ export class AssignNoteTypeModal extends Modal {
             .setDesc("Select a note type from the note type definitions folder.")
             .addDropdown(dropdown => {
                 for (const name of this.noteTypeNames) dropdown.addOption(name, name);
-                dropdown.setValue(this.options.targetType).onChange(value => { this.options.targetType = value; });
+                dropdown.setValue(this.options.targetNoteType).onChange(value => { this.options.targetNoteType = value; });
             });
 
         new Setting(contentEl).setName("File location").setHeading();
@@ -92,7 +92,7 @@ export class AssignNoteTypeModal extends Modal {
 
         new Setting(contentEl)
             .addButton(button => button.setButtonText("Review fields").setCta().onClick(() => {
-                if (!this.noteTypeNames.includes(this.options.targetType)) return;
+                if (!this.noteTypeNames.includes(this.options.targetNoteType)) return;
                 this.submitted = true;
                 this.close();
             }))

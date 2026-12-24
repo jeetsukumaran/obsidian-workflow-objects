@@ -240,7 +240,7 @@ test("collision can be corrected in the same form without losing metadata", asyn
 
 for (const source of ["none", "metadata-menu"]) test(`creation works with ${source === "none" ? "standalone schemas" : "Metadata Menu"}`, async () => {
     const { env, modal, completion } = await open({ source,
-        settings: { fields: { title: "heading", type: "kind" }, defaultFieldSort: "alphabetical" },
+        settings: { fields: { title: "heading", noteType: "kind" }, defaultFieldSort: "alphabetical" },
         schemas: { project: { fields: [field("zeta"), field("alpha", "Multi"), field("kind")] } },
     });
     control(modal, "heading").change("Custom title");

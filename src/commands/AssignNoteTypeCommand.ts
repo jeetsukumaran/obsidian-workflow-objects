@@ -22,12 +22,12 @@ export async function assignNoteType(
         const noteTypeNames = noteTypeService.getAvailableNoteTypeNames();
         if (!noteTypeNames?.length) return;
         const currentNoteType = noteTypeService.getPrimaryNoteType(active.file, active.frontmatter);
-        const rememberedNoteType = settings.typeAssignment.targetType;
-        const targetType = noteTypeNames.includes(rememberedNoteType) ? rememberedNoteType
+        const rememberedNoteType = settings.noteTypeAssignment.targetNoteType;
+        const targetNoteType = noteTypeNames.includes(rememberedNoteType) ? rememberedNoteType
             : typeof currentNoteType === "string" && noteTypeNames.includes(currentNoteType) ? currentNoteType : noteTypeNames[0];
         const modal = new AssignNoteTypeModal(app, noteTypeNames, active.file.path, {
-            ...settings.typeAssignment,
-            targetType,
+            ...settings.noteTypeAssignment,
+            targetNoteType,
         });
         const options = await modal.openAndGetValue();
         if (!options) return;
@@ -40,7 +40,7 @@ export async function assignNoteType(
             title: "Edit fields for new note type", submitLabel: "Assign note type", locationOverrides: false,
         }).openAndSave();
         if (!prepared) return;
-        new Notice(`Assigned to "${options.targetType}": added ${prepared.added}, removed ${prepared.removed}. ${file.path}`);
+        new Notice(`Assigned to "${options.targetNoteType}": added ${prepared.added}, removed ${prepared.removed}. ${file.path}`);
     } catch (error) {
         console.error("Typed Note Workflows: Error assigning note type", error);
         const message = error instanceof Error ? error.message : String(error);

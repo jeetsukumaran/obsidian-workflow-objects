@@ -20,11 +20,11 @@ function toFormulaKey(fieldName: string): string {
 
 /**
  * Expand a catalog template string using LiquidJS.
- * The variable `content-type` is set to the selected note type name.
- * Example: `{{ content-type }}.base` → `article.base`
+ * The variable `note-type` is set to the selected note type name.
+ * Example: `{{ note-type }}.base` → `article.base`
  */
 async function expandCatalogTemplate(template: string, noteTypeName: string): Promise<string> {
-    const result: string = await liquidEngine.parseAndRender(template, { "content-type": noteTypeName });
+    const result: string = await liquidEngine.parseAndRender(template, { "note-type": noteTypeName });
     return result;
 }
 
@@ -207,7 +207,7 @@ class CreateCatalogModal extends Modal {
             .setDesc("Filename for the .base file (include the .base extension).")
             .addText((text) => {
                 text.setValue(this.options.filename)
-                    .setPlaceholder("E.g., '{{ content-type }}.base'.")
+                    .setPlaceholder("E.g., '{{ note-type }}.base'.")
                     .onChange((v) => { this.options.filename = v.trim(); });
             });
 
@@ -480,7 +480,7 @@ export async function createTypedNoteCatalog(
         const selectedNoteType = await suggester.openAndGetValue();
         if (!selectedNoteType) return;
 
-        // 3. Compute default dir / filename by expanding {{ content-type }}
+        // 3. Compute default dir / filename by expanding {{ note-type }}
         const defaultDir = await expandCatalogTemplate(settings.catalogDir, selectedNoteType);
         const defaultFilename = await expandCatalogTemplate(settings.catalogFilename, selectedNoteType);
 

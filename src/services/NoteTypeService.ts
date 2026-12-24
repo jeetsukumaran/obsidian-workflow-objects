@@ -63,12 +63,12 @@ export class NoteTypeService {
 
     getNoteTypeFieldName(): string {
         const alias = this.providerSettings().fileClassAlias;
-        return this.settings.fields.type || (typeof alias === "string" && alias ? alias : "fileClass");
+        return this.settings.fields.noteType || (typeof alias === "string" && alias ? alias : "fileClass");
     }
 
     getNoteTypesPath(): string {
         const configured = this.providerSettings().classFilesPath;
-        const path = this.settings.typesPath || (typeof configured === "string" ? configured : "") || this.settings.typesPathFallback;
+        const path = this.settings.noteTypesPath || (typeof configured === "string" ? configured : "") || this.settings.noteTypesPathFallback;
         return path.replace(/^\/+|\/+$/g, "");
     }
 

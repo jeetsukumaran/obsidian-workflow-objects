@@ -41,7 +41,7 @@ export class BulkAssignPreviewModal extends Modal {
     constructor(
         app: App,
         private entries: FilePreviewEntry[],
-        private targetType: string
+        private targetNoteType: string
     ) {
         super(app);
         // All files selected by default
@@ -131,7 +131,7 @@ export class BulkAssignPreviewModal extends Modal {
     private buildSummary(count: number): string {
         return (
             `${count} of ${this.entries.length} file(s) will be assigned ` +
-            `note type "${this.targetType}".`
+            `note type "${this.targetNoteType}".`
         );
     }
 

@@ -1,5 +1,5 @@
 import { App, Notice } from "obsidian";
-import { TypedNoteWorkflowsSettings } from "../types";
+import { WorkflowObjectsSettings } from "../types";
 import { NoteTypeService } from "../services/NoteTypeService";
 import { FrontmatterService } from "../services/FrontmatterService";
 import { TypedNoteUpdateService } from "../services/TypedNoteUpdateService";
@@ -11,7 +11,7 @@ import { getActiveFileWithMeta } from "../utils/helpers";
  */
 export async function reshelveTypedNote(
     app: App,
-    settings: TypedNoteWorkflowsSettings,
+    settings: WorkflowObjectsSettings,
     noteTypeService: NoteTypeService,
     frontmatterService: FrontmatterService
 ): Promise<void> {

@@ -3,7 +3,7 @@ import { TFile } from "obsidian";
 /**
  * Plugin settings interface
  */
-export interface TypedNoteWorkflowsSettings {
+export interface WorkflowObjectsSettings {
     /** Auto prefers FileClass, then Metadata Menu, then standalone schemas. */
     schemaSource: "auto" | "fileclass" | "metadata-menu" | "standalone";
     /** Path to note type definitions (null = read from the selected integration). */
@@ -175,7 +175,7 @@ export interface CleanupStats {
 /**
  * Default settings
  */
-export const DEFAULT_SETTINGS: TypedNoteWorkflowsSettings = {
+export const DEFAULT_SETTINGS: WorkflowObjectsSettings = {
     schemaSource: "auto",
     noteTypesPath: null,
     noteTypesPathFallback: "system/schema/note-types",

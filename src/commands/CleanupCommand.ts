@@ -1,6 +1,6 @@
 import { App, Notice } from "obsidian";
 import {
-    TypedNoteWorkflowsSettings,
+    WorkflowObjectsSettings,
     CleanupOptions,
     DEFAULT_CLEANUP_OPTIONS,
 } from "../types";
@@ -14,7 +14,7 @@ import { getActiveFileWithMeta, formatValueForDisplay } from "../utils/helpers";
  */
 export async function sortFrontmatter(
     app: App,
-    settings: TypedNoteWorkflowsSettings,
+    settings: WorkflowObjectsSettings,
     frontmatterService: FrontmatterService
 ): Promise<void> {
     const result = getActiveFileWithMeta(app);
@@ -28,7 +28,7 @@ export async function sortFrontmatter(
  */
 export async function sortFrontmatterSchema(
     app: App,
-    settings: TypedNoteWorkflowsSettings,
+    settings: WorkflowObjectsSettings,
     frontmatterService: FrontmatterService
 ): Promise<void> {
     const result = getActiveFileWithMeta(app);
@@ -42,7 +42,7 @@ export async function sortFrontmatterSchema(
  */
 export async function sortFrontmatterAlphabetical(
     app: App,
-    settings: TypedNoteWorkflowsSettings,
+    settings: WorkflowObjectsSettings,
     frontmatterService: FrontmatterService
 ): Promise<void> {
     const result = getActiveFileWithMeta(app);
@@ -56,7 +56,7 @@ export async function sortFrontmatterAlphabetical(
  */
 export async function cleanFrontmatterInteractive(
     app: App,
-    settings: TypedNoteWorkflowsSettings,
+    settings: WorkflowObjectsSettings,
     noteTypeService: NoteTypeService,
     frontmatterService: FrontmatterService
 ): Promise<void> {
@@ -188,7 +188,7 @@ export async function cleanFrontmatterInteractive(
  */
 export async function cleanFrontmatterStandard(
     app: App,
-    settings: TypedNoteWorkflowsSettings,
+    settings: WorkflowObjectsSettings,
     noteTypeService: NoteTypeService,
     frontmatterService: FrontmatterService
 ): Promise<void> {
@@ -211,7 +211,7 @@ export async function cleanFrontmatterStandard(
  */
 export async function cleanFrontmatterStrict(
     app: App,
-    settings: TypedNoteWorkflowsSettings,
+    settings: WorkflowObjectsSettings,
     noteTypeService: NoteTypeService,
     frontmatterService: FrontmatterService
 ): Promise<void> {
@@ -263,7 +263,7 @@ async function getSortModeChoice(
  */
 async function getCustomCleanupOptions(
     app: App,
-    settings: TypedNoteWorkflowsSettings
+    settings: WorkflowObjectsSettings
 ): Promise<CleanupOptions> {
     const options: CleanupOptions = {
         preserveDefinedFields: true,

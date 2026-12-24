@@ -1,9 +1,9 @@
 import { App, TFile, Notice } from "obsidian";
-import { TypedNoteWorkflowsSettings, NoteTypeFieldInfo, NoteTypeDefinitionFrontmatter, FieldDefinition, SchemaResolution } from "../types";
+import { WorkflowObjectsSettings, NoteTypeFieldInfo, NoteTypeDefinitionFrontmatter, FieldDefinition, SchemaResolution } from "../types";
 import { getDefaultValueForFieldType } from "../utils/helpers";
 import { resolveDefinition, stringList } from "../schema/definitions";
 
-type Source = Exclude<TypedNoteWorkflowsSettings["schemaSource"], "auto">;
+type Source = Exclude<WorkflowObjectsSettings["schemaSource"], "auto">;
 export interface SchemaPlugin {
     settings?: Record<string, unknown>;
     api?: { version?: string; getSchema?: (name: string) => Promise<{ fields: FieldDefinition[] } | null> };
@@ -15,7 +15,7 @@ interface Bookmark { type: string; title?: string; path?: string; items?: Bookma
 
 /** Owns provider selection and complete root schemas for every metadata operation. */
 export class NoteTypeService {
-    constructor(private app: App, private settings: TypedNoteWorkflowsSettings) {}
+    constructor(private app: App, private settings: WorkflowObjectsSettings) {}
 
     private plugin(source: Source): SchemaPlugin | undefined {
         const plugins = (this.app as unknown as { plugins?: { plugins?: Record<string, SchemaPlugin> } }).plugins?.plugins;

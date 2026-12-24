@@ -1,5 +1,5 @@
 import { App, Notice, TFile, TFolder } from "obsidian";
-import { TypedNoteWorkflowsSettings, CleanupOptions, DEFAULT_CLEANUP_OPTIONS } from "../types";
+import { WorkflowObjectsSettings, CleanupOptions, DEFAULT_CLEANUP_OPTIONS } from "../types";
 import { NoteTypeService } from "../services/NoteTypeService";
 import { FrontmatterService } from "../services/FrontmatterService";
 import { TypedNoteUpdateService } from "../services/TypedNoteUpdateService";
@@ -12,7 +12,7 @@ import { VaultCurationModal, VaultCurationOptions } from "../modals/VaultCuratio
  */
 export async function curateVault(
     app: App,
-    settings: TypedNoteWorkflowsSettings,
+    settings: WorkflowObjectsSettings,
     noteTypeService: NoteTypeService,
     frontmatterService: FrontmatterService
 ): Promise<void> {
@@ -116,7 +116,7 @@ function collectFromFolder(
 async function runCleanOnFile(
     file: TFile,
     opts: VaultCurationOptions,
-    settings: TypedNoteWorkflowsSettings,
+    settings: WorkflowObjectsSettings,
     noteTypeService: NoteTypeService,
     frontmatterService: FrontmatterService
 ): Promise<void> {

@@ -1,5 +1,5 @@
 import { App, TFile } from "obsidian";
-import { NoteTypeAssignmentOptions, TypedNoteWorkflowsSettings } from "../types";
+import { NoteTypeAssignmentOptions, WorkflowObjectsSettings } from "../types";
 import { FilePathInfo } from "../utils/pathUtils";
 import { TypedNoteField, TypedNoteFieldService, fieldChanged, inferredField } from "./TypedNoteFieldService";
 import { FrontmatterService } from "./FrontmatterService";
@@ -20,7 +20,7 @@ export class TypedNoteAssignmentDraft {
     private updates: TypedNoteUpdateService;
     private previewQueue: Promise<unknown> = Promise.resolve();
 
-    constructor(app: App, private file: TFile, private settings: TypedNoteWorkflowsSettings,
+    constructor(app: App, private file: TFile, private settings: WorkflowObjectsSettings,
         private noteTypes: NoteTypeService, private metadata: FrontmatterService, private options: NoteTypeAssignmentOptions) {
         this.sourcePath = file.path;
         this.noteTypeName = options.targetNoteType;

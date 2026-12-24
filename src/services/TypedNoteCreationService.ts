@@ -1,5 +1,5 @@
 import { App, normalizePath, stringifyYaml, TFile, TFolder } from "obsidian";
-import { FieldDefinition, NoteTypeFieldInfo, TypedNoteWorkflowsSettings } from "../types";
+import { FieldDefinition, NoteTypeFieldInfo, WorkflowObjectsSettings } from "../types";
 import { sortEntries } from "../utils/helpers";
 import { computeFilePath, ensureFolderExists, FilePathInfo } from "../utils/pathUtils";
 import { TypedNoteField, TypedNoteFieldService } from "./TypedNoteFieldService";
@@ -15,7 +15,7 @@ export class TypedNoteCreationService {
 
     constructor(
         private app: App,
-        private settings: TypedNoteWorkflowsSettings,
+        private settings: WorkflowObjectsSettings,
         private noteTypes: NoteTypeService,
         readonly noteTypeName: string,
         private schema: NoteTypeFieldInfo,

@@ -1,5 +1,5 @@
 import { App, Notice } from "obsidian";
-import { TypedNoteWorkflowsSettings } from "../types";
+import { WorkflowObjectsSettings } from "../types";
 import { NoteTypeService } from "../services/NoteTypeService";
 import { TypedNoteCreationService } from "../services/TypedNoteCreationService";
 import { StringSuggesterModal } from "../modals/SuggesterModal";
@@ -7,7 +7,7 @@ import { TypedNoteFieldsModal } from "../modals/TypedNoteFieldsModal";
 import { getSelection, openFile } from "../utils/helpers";
 
 /** Select a schema, fill its typed draft, then create and open the typed note. */
-export async function createNewTypedNote(app: App, settings: TypedNoteWorkflowsSettings, noteTypeService: NoteTypeService): Promise<void> {
+export async function createNewTypedNote(app: App, settings: WorkflowObjectsSettings, noteTypeService: NoteTypeService): Promise<void> {
     try {
         const body = getSelection(app);
         const noteTypeNames = noteTypeService.getAvailableNoteTypeNames();
@@ -23,7 +23,7 @@ export async function createNewTypedNote(app: App, settings: TypedNoteWorkflowsS
         new Notice(`Created: ${file.path}`);
         await openFile(app, file);
     } catch (error) {
-        console.error("Typed Note Workflows: Error creating typed note", error);
+        console.error("Workflow Objects: Error creating typed note", error);
         new Notice(`Error creating typed note: ${error instanceof Error ? error.message : String(error)}`);
     }
 }

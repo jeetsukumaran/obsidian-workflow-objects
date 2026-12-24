@@ -1,5 +1,5 @@
 import { App, Notice, TFile } from "obsidian";
-import { TypedNoteWorkflowsSettings } from "../types";
+import { WorkflowObjectsSettings } from "../types";
 import { NoteTypeService } from "../services/NoteTypeService";
 import { StringSuggesterModal } from "../modals/SuggesterModal";
 import { CloneNoteTypeModal } from "../modals/CloneNoteTypeModal";
@@ -21,7 +21,7 @@ import { ensureFolderExists } from "../utils/pathUtils";
  */
 export async function cloneNoteType(
     app: App,
-    _settings: TypedNoteWorkflowsSettings,
+    _settings: WorkflowObjectsSettings,
     noteTypeService: NoteTypeService
 ): Promise<void> {
     try {
@@ -85,7 +85,7 @@ export async function cloneNoteType(
             await leaf.openFile(createdFile);
         }
     } catch (error) {
-        console.error("Typed Note Workflows: Error cloning note type", error);
+        console.error("Workflow Objects: Error cloning note type", error);
         new Notice(
             `Error cloning note type: ${error instanceof Error ? error.message : String(error)}`
         );

@@ -20,7 +20,7 @@ export class RenameNoteTypeModal extends Modal {
 
     onOpen(): void {
         this.contentEl.empty();
-        this.contentEl.addClass("tnw-rename-note-type-modal");
+        this.contentEl.addClass("wo-rename-note-type-modal");
         this.contentEl.createEl("h2", { text: "Rename note type" });
         this.contentEl.createEl("p", {
             text: "Rename the note type definition and update note type declarations throughout the vault, including templates and child schemas.",
@@ -42,7 +42,7 @@ export class RenameNoteTypeModal extends Modal {
                     if (event.key === "Enter") { event.preventDefault(); void this.rename(); }
                 });
             })];
-        this.status = this.contentEl.createEl("p", { cls: "tnw-rename-note-type-status", attr: { role: "status", "aria-live": "polite" } });
+        this.status = this.contentEl.createEl("p", { cls: "wo-rename-note-type-status", attr: { role: "status", "aria-live": "polite" } });
         this.rows.push(new Setting(this.contentEl)
             .addButton(button => { this.submit = button.setButtonText("Rename note type").setCta().onClick(() => this.rename()); })
             .addButton(button => button.setButtonText("Cancel").onClick(() => this.close())));

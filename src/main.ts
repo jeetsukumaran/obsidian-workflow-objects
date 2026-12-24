@@ -1,8 +1,8 @@
 import { Plugin, Menu, TAbstractFile, TFile } from "obsidian";
-import { TypedNoteWorkflowsSettings, DEFAULT_SETTINGS } from "./types";
+import { WorkflowObjectsSettings, DEFAULT_SETTINGS } from "./types";
 import { NoteTypeService } from "./services/NoteTypeService";
 import { FrontmatterService } from "./services/FrontmatterService";
-import { TypedNoteWorkflowsSettingTab } from "./SettingsTab";
+import { WorkflowObjectsSettingTab } from "./SettingsTab";
 import {
     createNewTypedNote,
     navigateNext,
@@ -26,8 +26,8 @@ import {
     assignNoteType,
 } from "./commands";
 
-export default class TypedNoteWorkflowsPlugin extends Plugin {
-    settings: TypedNoteWorkflowsSettings = DEFAULT_SETTINGS;
+export default class WorkflowObjectsPlugin extends Plugin {
+    settings: WorkflowObjectsSettings = DEFAULT_SETTINGS;
     noteTypeService!: NoteTypeService;
     private frontmatterService!: FrontmatterService;
 
@@ -46,7 +46,7 @@ export default class TypedNoteWorkflowsPlugin extends Plugin {
         this.registerCommands();
 
         // Add settings tab
-        this.addSettingTab(new TypedNoteWorkflowsSettingTab(this.app, this));
+        this.addSettingTab(new WorkflowObjectsSettingTab(this.app, this));
     }
 
     onunload(): void {

@@ -59,7 +59,7 @@ export class BulkAssignPreviewModal extends Modal {
         // Live summary line
         const summaryEl = contentEl.createEl("p", {
             text: this.buildSummary(selectedCount()),
-            cls: "tnw-bulk-preview-summary",
+            cls: "wo-bulk-preview-summary",
         });
 
         // Select all / none controls
@@ -82,7 +82,7 @@ export class BulkAssignPreviewModal extends Modal {
             );
 
         // Scrollable file list
-        const listEl = contentEl.createDiv({ cls: "tnw-bulk-preview-list" });
+        const listEl = contentEl.createDiv({ cls: "wo-bulk-preview-list" });
         this.renderList(listEl, summaryEl, selectedCount);
 
         // Actions
@@ -143,12 +143,12 @@ export class BulkAssignPreviewModal extends Modal {
         listEl.empty();
 
         for (const entry of this.entries) {
-            const row = listEl.createDiv({ cls: "tnw-bulk-preview-row" });
+            const row = listEl.createDiv({ cls: "wo-bulk-preview-row" });
 
             // Checkbox
             const checkbox = row.createEl("input");
             checkbox.type = "checkbox";
-            checkbox.className = "tnw-bulk-preview-checkbox";
+            checkbox.className = "wo-bulk-preview-checkbox";
             checkbox.checked = this.selections.get(entry.file.path) ?? true;
             checkbox.addEventListener("change", () => {
                 this.selections.set(entry.file.path, checkbox.checked);
@@ -158,14 +158,14 @@ export class BulkAssignPreviewModal extends Modal {
             // File path
             row.createEl("span", {
                 text: entry.file.path,
-                cls: "tnw-bulk-preview-path",
+                cls: "wo-bulk-preview-path",
             });
 
             // Current note type annotation (if the file already has a note type set)
             if (entry.currentNoteType !== undefined) {
                 row.createEl("span", {
                     text: `← ${entry.currentNoteType}`,
-                    cls: "tnw-bulk-preview-current-note-type",
+                    cls: "wo-bulk-preview-current-note-type",
                 });
             }
         }

@@ -18,7 +18,7 @@ export class TypedNoteFilePickerModal extends Modal {
     }
 
     onOpen(): void {
-        this.modalEl.addClass("tnw-create-modal");
+        this.modalEl.addClass("wo-create-modal");
         this.contentEl.createEl("h2", { text: `Choose ${this.field.definition.name}` });
         this.statusEl = this.contentEl.createEl("p", { cls: "setting-item-description", attr: { "aria-live": "polite" } });
         new Setting(this.contentEl).setName("Filter files").addText(text => {
@@ -27,7 +27,7 @@ export class TypedNoteFilePickerModal extends Modal {
         });
         new Setting(this.contentEl).setName("Show all files").setDesc("Ignore the field's base view for this selection.")
             .addToggle(toggle => toggle.onChange(value => { void this.load(value); }));
-        this.listEl = this.contentEl.createDiv({ cls: "tnw-create-file-list" });
+        this.listEl = this.contentEl.createDiv({ cls: "wo-create-file-list" });
         new Setting(this.contentEl)
             .addButton(button => button.setButtonText("Use selected files").setCta().onClick(() => {
                 const available = new Map(this.items.map(item => [item.file.path, item]));

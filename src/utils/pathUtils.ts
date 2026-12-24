@@ -1,6 +1,6 @@
 import { App, TFile } from "obsidian";
 import { Liquid } from "liquidjs";
-import { TypedNoteWorkflowsSettings } from "../types";
+import { WorkflowObjectsSettings } from "../types";
 import { sanitizeFilename } from "./helpers";
 
 const DATE_PREFIX_REGEX = /^(\d{8}T\d{4})--/;
@@ -174,7 +174,7 @@ export async function buildFilenameFromPattern(
  * @param frontmatter          Full frontmatter record — all fields available in templates
  */
 export async function computeFilePath(
-    settings: TypedNoteWorkflowsSettings,
+    settings: WorkflowObjectsSettings,
     noteTypeValue: string | null | undefined,
     title: string | null | undefined,
     existingDatePrefix?: string | null,
@@ -210,7 +210,7 @@ export async function computeFilePath(
 /** Compute an existing note's path, independently applying rename and folder rules. */
 export async function computeExistingFilePath(
     file: TFile,
-    settings: TypedNoteWorkflowsSettings,
+    settings: WorkflowObjectsSettings,
     noteTypeField: string,
     frontmatter: Record<string, unknown>,
     autoRename: boolean = true,

@@ -1,6 +1,6 @@
 import { App, TFile, Notice, parseYaml } from "obsidian";
 import {
-    TypedNoteWorkflowsSettings,
+    WorkflowObjectsSettings,
     CleanupOptions,
     CleanupAnalysis,
     CleanupStats,
@@ -29,7 +29,7 @@ export interface PreparedFrontmatterEdit {
 export class FrontmatterService {
     constructor(
         private app: App,
-        private settings: TypedNoteWorkflowsSettings,
+        private settings: WorkflowObjectsSettings,
         private noteTypeService: NoteTypeService
     ) {}
 

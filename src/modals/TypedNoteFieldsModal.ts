@@ -38,18 +38,18 @@ export class TypedNoteFieldsModal<Result> extends Modal {
     }) { super(app); }
 
     onOpen(): void {
-        this.modalEl.addClass("tnw-create-modal");
+        this.modalEl.addClass("wo-create-modal");
         this.contentEl.createEl("h2", { text: this.options.title });
-        this.contentEl.createEl("p", { text: `Note type: ${this.draft.noteTypeName}`, cls: "tnw-create-note-type" });
-        this.formEl = this.contentEl.createEl("fieldset", { cls: "tnw-create-form" });
+        this.contentEl.createEl("p", { text: `Note type: ${this.draft.noteTypeName}`, cls: "wo-create-note-type" });
+        this.formEl = this.contentEl.createEl("fieldset", { cls: "wo-create-form" });
         this.fieldsEl = this.formEl.createDiv();
         this.renderedFields = this.draft.fields;
         this.renderFields(this.fieldsEl, this.draft.fields);
         if (this.options.locationOverrides) this.renderLocation();
-        else this.previewEl = this.formEl.createEl("p", { cls: "tnw-create-path", attr: { "aria-live": "polite" } });
+        else this.previewEl = this.formEl.createEl("p", { cls: "wo-create-path", attr: { "aria-live": "polite" } });
         this.summaryEl = this.formEl.createEl("p", { cls: "setting-item-description", attr: { "aria-live": "polite" } });
-        this.errorEl = this.contentEl.createEl("p", { cls: "tnw-create-error", attr: { role: "alert" } });
-        new Setting(this.contentEl).setClass("tnw-create-actions")
+        this.errorEl = this.contentEl.createEl("p", { cls: "wo-create-error", attr: { role: "alert" } });
+        new Setting(this.contentEl).setClass("wo-create-actions")
             .addButton(button => {
                 this.createButton = button.setButtonText(this.options.submitLabel).setCta().onClick(() => { void this.submit(); });
             })
@@ -62,12 +62,12 @@ export class TypedNoteFieldsModal<Result> extends Modal {
         for (const field of fields) {
             const { definition, kind } = field;
             const options = fieldOptions(definition);
-            const section = parent.createDiv({ cls: "tnw-create-field" });
+            const section = parent.createDiv({ cls: "wo-create-field" });
             const row = new Setting(section).setName(definition.name);
             if (field.hint.trim()) row.setDesc(field.hint);
             const changed = (): void => { field.dirty = true; this.refreshPreview(); };
             if (field.raw) {
-                row.settingEl.addClass("tnw-create-text-field");
+                row.settingEl.addClass("wo-create-text-field");
                 row.setDesc("Existing value does not match the new field type. Edit as JSON, or switch to the schema input.");
                 row.addTextArea(text => {
                     text.inputEl.rows = 3;
@@ -84,13 +84,13 @@ export class TypedNoteFieldsModal<Result> extends Modal {
                     } finally { this.pendingEditors--; button.setDisabled(false); }
                 }));
             } else if (kind === "object" && field.children.length) {
-                this.renderFields(section.createDiv({ cls: "tnw-create-nested" }), field.children);
+                this.renderFields(section.createDiv({ cls: "wo-create-nested" }), field.children);
             } else if (kind === "objectlist" && this.draft.fieldService.childDefinitions(field).length) {
-                const items = section.createDiv({ cls: "tnw-create-nested" });
+                const items = section.createDiv({ cls: "wo-create-nested" });
                 const renderItems = (): void => {
                     items.empty();
                     field.items.forEach((item, index) => {
-                        const container = items.createDiv({ cls: "tnw-create-object-item" });
+                        const container = items.createDiv({ cls: "wo-create-object-item" });
                         new Setting(container).setName(`Item ${index + 1}`).addButton(button => button.setButtonText("Remove item").onClick(() => {
                             field.items.splice(index, 1); renderItems(); changed();
                         }));
@@ -107,7 +107,7 @@ export class TypedNoteFieldsModal<Result> extends Modal {
                     } finally { this.pendingEditors--; button.setDisabled(false); }
                 }));
             } else if (isLinkField(field)) {
-                const selected = section.createEl("p", { cls: "tnw-create-links" });
+                const selected = section.createEl("p", { cls: "wo-create-links" });
                 const display = (): void => selected.setText(field.links.map(item => item.display).join(", ") || "No files selected");
                 display();
                 row.addButton(button => button.setButtonText("Choose files").onClick(async () => {
@@ -135,13 +135,13 @@ export class TypedNoteFieldsModal<Result> extends Modal {
                     dropdown.setValue(field.text).onChange(value => { field.text = value; changed(); });
                 });
             } else if (kind === "multi" && field.choices.length) {
-                const choices = section.createDiv({ cls: "tnw-create-choices" });
+                const choices = section.createDiv({ cls: "wo-create-choices" });
                 for (const value of field.choices) new Setting(choices).setName(value).addToggle(toggle => toggle.setValue(field.selectedChoices.includes(value)).onChange(checked => {
                     field.selectedChoices = checked ? [...field.selectedChoices, value] : field.selectedChoices.filter(item => item !== value);
                     changed();
                 }));
             } else {
-                row.settingEl.addClass("tnw-create-text-field");
+                row.settingEl.addClass("wo-create-text-field");
                 if (isListField(field)) row.setDesc(`Enter values separated by commas or new lines.${field.hint ? ` ${field.hint}` : ""}`);
                 if (["object", "objectlist", "json"].includes(kind)) row.setDesc("Enter JSON. Nested values are saved as structured metadata.");
                 if (kind === "yaml") row.setDesc("Enter YAML. Nested values are saved as structured metadata.");
@@ -182,7 +182,7 @@ export class TypedNoteFieldsModal<Result> extends Modal {
             });
             text.inputEl.setAttribute("aria-label", "Filename");
         });
-        this.previewEl = this.formEl.createEl("p", { cls: "tnw-create-path", attr: { "aria-live": "polite" } });
+        this.previewEl = this.formEl.createEl("p", { cls: "wo-create-path", attr: { "aria-live": "polite" } });
     }
 
     private refreshPreview(): void {

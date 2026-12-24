@@ -1,8 +1,8 @@
-# Typed Note Workflows
+# Workflow Objects
 
 An Obsidian plugin for creating, navigating, and organizing typed notes.
 
-Typed Note Workflows uses fileClass schemas to create and curate typed notes, including their filenames, locations, and frontmatter. It supports [Fileclass](https://github.com/mdelobelle/fileclass), [Metadata Menu](https://github.com/mdelobelle/metadatamenu), and standalone schema files.
+Workflow Objects uses fileClass schemas to create and curate typed notes, including their filenames, locations, and frontmatter. It supports [Fileclass](https://github.com/mdelobelle/fileclass), [Metadata Menu](https://github.com/mdelobelle/metadatamenu), and standalone schema files.
 
 ---
 
@@ -29,12 +29,12 @@ Automatic prefers an enabled Fileclass plugin, then Metadata Menu, then standalo
 schema files. Explicit selection never silently switches to another integration.
 Neither external plugin is required in standalone mode.
 
-Typed Note Workflows reads the selected integration's class folder and note type field
+Workflow Objects reads the selected integration's class folder and note type field
 alias. **Note types path** and **Note type field** override those values. Standalone mode
 uses the configured folder (or **Fallback note types path**) and defaults to `fileClass`.
 Class names include subfolders: `Classes/work/project.md` defines `work/project`.
 Fileclass's public schema API supplies resolved fields when available and when
-its folder matches the configured folder; otherwise Typed Note Workflows reads the
+its folder matches the configured folder; otherwise Workflow Objects reads the
 schema files directly.
 
 The schema resolver includes inherited root fields, `excludes`, and both
@@ -42,7 +42,7 @@ Fileclass name-based and Metadata Menu ID-based `fieldsOrder` lists. Nested
 children remain inside their parent objects; insertion never promotes them into
 separate top-level properties. Fileclass insertion uses empty defaults (`{}` for
 objects, `[]` for lists, and an empty string for scalar fields). Standalone and
-Metadata Menu retain Typed Note Workflows' scalar defaults, including current dates,
+Metadata Menu retain Workflow Objects' scalar defaults, including current dates,
 false booleans, and null numbers.
 
 For existing notes, metadata operations combine explicit classes with tag,
@@ -52,7 +52,7 @@ property and frontmatter tags that bind classes are protected from cleanup.
 Navigation and opening by note type recognize these bindings. Reshelving uses the
 first explicit note type, otherwise the first contextual note type, then the global note type.
 
-**Preset fields are not supported.** Typed Note Workflows neither reads nor inserts
+**Preset fields are not supported.** Workflow Objects neither reads nor inserts
 Metadata Menu presets. Existing preset values remain ordinary note properties:
 normal insertion preserves them, and cleanup follows the selected removal
 policy. To retain shared fields as schema members, declare them in a class,
@@ -76,10 +76,10 @@ selection consistently chooses Fileclass.
 When available in the community plugin directory:
 
 1. In Obsidian, open **Settings → Community plugins → Browse**.
-2. Search for **Typed Note Workflows** and install.
+2. Search for **Workflow Objects** and install.
 3. Enable the plugin.
 
-**Manual installation:** download `main.js`, `manifest.json`, and `styles.css` from the [latest release](https://github.com/jeetsukumaran/obsidian-typed-note-workflows/releases/latest) and copy them to `.obsidian/plugins/typed-note-workflows/` inside your vault.
+**Manual installation:** download `main.js`, `manifest.json`, and `styles.css` from the [latest release](https://github.com/jeetsukumaran/obsidian-workflow-objects/releases/latest) and copy them to `.obsidian/plugins/workflow-objects/` inside your vault.
 
 The directory above assumes the default `.obsidian` configuration directory.
 
@@ -204,7 +204,7 @@ defaults. Existing values are preserved,
 including empty strings, nulls, false, zero, lists, and fields outside the schema.
 A field is missing only when its key is absent.
 
-| Command (after the `Typed Note Workflows:` prefix) | Field order |
+| Command (after the `Workflow Objects:` prefix) | Field order |
 |---|---|
 | Insert missing front matter (alphabetical) | Sorts the entire frontmatter A–Z, including existing fields. |
 | Insert missing front matter (schema order) | Sorts the entire frontmatter by schema order, then places other fields alphabetically at the end. |
@@ -295,7 +295,7 @@ The new note type definition file opens automatically after creation.
 
 ### Rename note type
 
-**Typed Note Workflows: Rename note type** opens a dialog with a note type selector and a new
+**Workflow Objects: Rename note type** opens a dialog with a note type selector and a new
 name. The active note's note type is selected initially. The command is also available
 from a note type definition's file-explorer context menu. Names must be unique,
 including case-insensitive collisions, and omit `.md`. Include the relative
@@ -318,7 +318,7 @@ Menu query bindings' target class names. Existing implicit tag bindings are
 preserved by adding the old class name to `tagNames`. Fileclass's implicit Base
 view name is made explicit when necessary to keep the existing view accessible.
 The last selected assignment note type and exact anchored literal patterns in
-Typed Note Workflows' filename and path mappings are updated and saved.
+Workflow Objects' filename and path mappings are updated and saved.
 
 Custom regex patterns, templates, Base filters, Dataview queries, and scripts
 can contain class names as executable expressions; these require manual review.
@@ -573,4 +573,4 @@ The default maps every note type to `{{ date }}--{{ title }}`.
 
 ## Acknowledgements
 
-Typed Note Workflows supports the fileClass schema format maintained by mdelobelle in [Fileclass](https://github.com/mdelobelle/fileclass) and [Metadata Menu](https://github.com/mdelobelle/metadatamenu), and uses [LiquidJS](https://liquidjs.com) for path and filename templating.
+Workflow Objects supports the fileClass schema format maintained by mdelobelle in [Fileclass](https://github.com/mdelobelle/fileclass) and [Metadata Menu](https://github.com/mdelobelle/metadatamenu), and uses [LiquidJS](https://liquidjs.com) for path and filename templating.

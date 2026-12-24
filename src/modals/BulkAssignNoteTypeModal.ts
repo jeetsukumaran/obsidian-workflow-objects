@@ -1,5 +1,5 @@
 import { App, Modal, Setting, TFolder } from "obsidian";
-import { TypedNoteWorkflowsSettings } from "../types";
+import { WorkflowObjectsSettings } from "../types";
 
 /**
  * Options collected from the bulk-assign-note-type configuration modal
@@ -46,7 +46,7 @@ export class BulkAssignNoteTypeModal extends Modal {
 
     constructor(
         app: App,
-        private settings: TypedNoteWorkflowsSettings,
+        private settings: WorkflowObjectsSettings,
         private noteTypeNames: string[],
         defaults?: Partial<BulkAssignNoteTypeOptions>
     ) {
@@ -103,7 +103,7 @@ export class BulkAssignNoteTypeModal extends Modal {
                 text.setPlaceholder("(root)").setValue(this.options.directory);
 
                 // Datalist for folder autocomplete
-                const listId = "tnw-bulk-folder-list";
+                const listId = "wo-bulk-folder-list";
                 const datalist = text.inputEl.createEl(
                     "datalist" as keyof HTMLElementTagNameMap
                 );
@@ -242,7 +242,7 @@ export class BulkAssignNoteTypeModal extends Modal {
 
         // ── Actions ───────────────────────────────────────────────────────────
 
-        this.errorEl = contentEl.createEl("p", { cls: "mod-warning tnw-hidden" });
+        this.errorEl = contentEl.createEl("p", { cls: "mod-warning wo-hidden" });
 
         new Setting(contentEl)
             .addButton((btn) =>
@@ -285,9 +285,9 @@ export class BulkAssignNoteTypeModal extends Modal {
     private showError(msg: string): void {
         if (!this.errorEl) return;
         this.errorEl.textContent = msg;
-        this.errorEl.removeClass("tnw-hidden");
+        this.errorEl.removeClass("wo-hidden");
         window.setTimeout(() => {
-            if (this.errorEl) this.errorEl.addClass("tnw-hidden");
+            if (this.errorEl) this.errorEl.addClass("wo-hidden");
         }, 3000);
     }
 

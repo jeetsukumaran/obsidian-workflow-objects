@@ -1,5 +1,5 @@
 import { App, Modal, Notice, Setting, TFile } from "obsidian";
-import { TypedNoteWorkflowsSettings, FieldDefinition, CatalogTimestampField } from "../types";
+import { WorkflowObjectsSettings, FieldDefinition, CatalogTimestampField } from "../types";
 import { NoteTypeService } from "../services/NoteTypeService";
 import { ensureFolderExists, liquidEngine } from "../utils/pathUtils";
 import { openFile } from "../utils/helpers";
@@ -462,7 +462,7 @@ async function resolvePathWithCollision(
  */
 export async function createTypedNoteCatalog(
     app: App,
-    settings: TypedNoteWorkflowsSettings,
+    settings: WorkflowObjectsSettings,
     noteTypeService: NoteTypeService
 ): Promise<void> {
     try {
@@ -539,7 +539,7 @@ export async function createTypedNoteCatalog(
         await openFile(app, file);
         new Notice(`${replace ? "Replaced" : "Created"} catalog: ${fullPath}`);
     } catch (error) {
-        console.error("Typed Note Workflows: Error creating catalog", error);
+        console.error("Workflow Objects: Error creating catalog", error);
         new Notice(`Error creating catalog: ${error instanceof Error ? error.message : String(error)}`);
     }
 }

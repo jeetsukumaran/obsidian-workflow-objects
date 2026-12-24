@@ -1,5 +1,5 @@
 import { App, Notice, TFile } from "obsidian";
-import { TypedNoteWorkflowsSettings, FieldDefinition } from "../types";
+import { WorkflowObjectsSettings, FieldDefinition } from "../types";
 import { NoteTypeService } from "../services/NoteTypeService";
 import { StringSuggesterModal } from "../modals/SuggesterModal";
 import { CopyFieldsFromModal } from "../modals/CopyFieldsFromModal";
@@ -25,7 +25,7 @@ import { CopyFieldsFromModal } from "../modals/CopyFieldsFromModal";
  */
 export async function copyFieldsFrom(
     app: App,
-    _settings: TypedNoteWorkflowsSettings,
+    _settings: WorkflowObjectsSettings,
     noteTypeService: NoteTypeService,
     targetFile?: TFile
 ): Promise<void> {
@@ -168,7 +168,7 @@ export async function copyFieldsFrom(
             `(${parts.join(", ")})`
         );
     } catch (error) {
-        console.error("Typed Note Workflows: Error copying fields", error);
+        console.error("Workflow Objects: Error copying fields", error);
         new Notice(
             `Error copying fields: ${error instanceof Error ? error.message : String(error)}`
         );

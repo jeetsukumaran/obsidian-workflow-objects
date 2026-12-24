@@ -1,5 +1,5 @@
 import { App, TFile, TFolder } from "obsidian";
-import { TypedNoteWorkflowsSettings } from "../types";
+import { WorkflowObjectsSettings } from "../types";
 import { stringList } from "../schema/definitions";
 import { ensureFolderExists } from "../utils/pathUtils";
 import { FrontmatterService } from "./FrontmatterService";
@@ -31,7 +31,7 @@ const message = (error: unknown) => error instanceof Error ? error.message : Str
 export class NoteTypeRenameService {
     constructor(
         private app: App,
-        private settings: TypedNoteWorkflowsSettings,
+        private settings: WorkflowObjectsSettings,
         private noteTypes: NoteTypeService,
         private metadata: FrontmatterService,
         private saveSettings: () => Promise<void>,

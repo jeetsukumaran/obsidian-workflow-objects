@@ -1,5 +1,5 @@
 import { App, Notice } from "obsidian";
-import { TypedNoteWorkflowsSettings, NoteTypeAssignmentOptions } from "../types";
+import { WorkflowObjectsSettings, NoteTypeAssignmentOptions } from "../types";
 import { NoteTypeService } from "../services/NoteTypeService";
 import { FrontmatterService } from "../services/FrontmatterService";
 import { BulkAssignNoteTypeModal } from "../modals/BulkAssignNoteTypeModal";
@@ -13,7 +13,7 @@ import { collectFiles } from "./VaultCurationCommand";
 /** Preview a scoped set of notes, then apply the same assignment policy as the single-note command. */
 export async function bulkAssignNoteType(
     app: App,
-    settings: TypedNoteWorkflowsSettings,
+    settings: WorkflowObjectsSettings,
     noteTypeService: NoteTypeService,
     frontmatterService: FrontmatterService
 ): Promise<void> {

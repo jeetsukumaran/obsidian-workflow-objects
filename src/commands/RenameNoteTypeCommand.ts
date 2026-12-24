@@ -1,12 +1,12 @@
 import { App, Notice, TFile } from "obsidian";
-import { TypedNoteWorkflowsSettings } from "../types";
+import { WorkflowObjectsSettings } from "../types";
 import { FrontmatterService } from "../services/FrontmatterService";
 import { NoteTypeService } from "../services/NoteTypeService";
 import { NoteTypeRenameService } from "../services/NoteTypeRenameService";
 import { RenameNoteTypeModal } from "../modals/RenameNoteTypeModal";
 
 export async function renameNoteType(
-    app: App, settings: TypedNoteWorkflowsSettings, noteTypes: NoteTypeService,
+    app: App, settings: WorkflowObjectsSettings, noteTypes: NoteTypeService,
     metadata: FrontmatterService, saveSettings: () => Promise<void>, selectedFile?: TFile,
 ): Promise<void> {
     try {

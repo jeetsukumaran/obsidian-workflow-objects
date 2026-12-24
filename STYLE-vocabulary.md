@@ -6,11 +6,11 @@ This document governs domain terminology in source identifiers, filenames, UI te
 
 | Context | Form |
 |---|---|
-| Product name | Typed Note Workflows |
-| Product identifier stem | `TypedNoteWorkflows` |
-| Repository and npm package | `obsidian-typed-note-workflows` |
-| Obsidian plugin ID | `typed-note-workflows` |
-| Product-specific CSS and DOM prefix | `tnw-` |
+| Product name | Workflow Objects |
+| Product identifier stem | `WorkflowObjects` |
+| Repository and npm package | `obsidian-workflow-objects` |
+| Obsidian plugin ID | `workflow-objects` |
+| Product-specific CSS and DOM prefix | `wo-` |
 
 Product names retain their capitalization. Other UI text and headings use sentence case.
 

@@ -1,5 +1,5 @@
 import { App, TFile, normalizePath } from "obsidian";
-import { NoteTypeAssignmentOptions, TypedNoteWorkflowsSettings } from "../types";
+import { NoteTypeAssignmentOptions, WorkflowObjectsSettings } from "../types";
 import { InputModal } from "../modals/InputModal";
 import { FrontmatterService, PreparedFrontmatterEdit } from "./FrontmatterService";
 import { NoteTypeService } from "./NoteTypeService";
@@ -23,7 +23,7 @@ type PrepareMetadata = (
 /** Updates existing typed notes; every command shares title prompting and relocation. */
 export class TypedNoteUpdateService {
     constructor(
-        private app: App, private settings: TypedNoteWorkflowsSettings,
+        private app: App, private settings: WorkflowObjectsSettings,
         private noteTypes: NoteTypeService, private metadata: FrontmatterService
     ) {}
 

@@ -1,5 +1,5 @@
 import { App, PluginSettingTab, Setting } from "obsidian";
-import TypedNoteWorkflowsPlugin from "./main";
+import WorkflowObjectsPlugin from "./main";
 import { DEFAULT_SETTINGS } from "./types";
 
 // ─── Shared template syntax description ───────────────────────────────────────
@@ -21,10 +21,10 @@ const TEMPLATE_SYNTAX = [
 
 // ─── Settings tab ─────────────────────────────────────────────────────────────
 
-export class TypedNoteWorkflowsSettingTab extends PluginSettingTab {
-    plugin: TypedNoteWorkflowsPlugin;
+export class WorkflowObjectsSettingTab extends PluginSettingTab {
+    plugin: WorkflowObjectsPlugin;
 
-    constructor(app: App, plugin: TypedNoteWorkflowsPlugin) {
+    constructor(app: App, plugin: WorkflowObjectsPlugin) {
         super(app, plugin);
         this.plugin = plugin;
     }
@@ -383,7 +383,7 @@ export class TypedNoteWorkflowsSettingTab extends PluginSettingTab {
         pathDesc.createEl("span", { text: "Example: pattern ^(.+)$ → template content/$1 puts every note type under content/<note-type>." });
         pathDesc.createEl("br");
         pathDesc.createEl("br");
-        pathDesc.createEl("span", { text: TEMPLATE_SYNTAX, cls: "tnw-code-hint" });
+        pathDesc.createEl("span", { text: TEMPLATE_SYNTAX, cls: "wo-code-hint" });
 
         const mappingsContainer = containerEl.createDiv({ cls: "path-mappings" });
         this.renderPathMappings(mappingsContainer);
@@ -405,7 +405,7 @@ export class TypedNoteWorkflowsSettingTab extends PluginSettingTab {
         });
         filenameDesc.createEl("br");
         filenameDesc.createEl("br");
-        filenameDesc.createEl("span", { text: TEMPLATE_SYNTAX, cls: "tnw-code-hint" });
+        filenameDesc.createEl("span", { text: TEMPLATE_SYNTAX, cls: "wo-code-hint" });
 
         const filenameMappingsContainer = containerEl.createDiv({ cls: "filename-mappings" });
         this.renderFilenameMappings(filenameMappingsContainer);

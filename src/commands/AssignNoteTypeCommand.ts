@@ -1,5 +1,5 @@
 import { App, Notice } from "obsidian";
-import { NoteTypeAssignmentOptions, TypedNoteWorkflowsSettings } from "../types";
+import { NoteTypeAssignmentOptions, WorkflowObjectsSettings } from "../types";
 import { NoteTypeService } from "../services/NoteTypeService";
 import { FrontmatterService } from "../services/FrontmatterService";
 import { AssignNoteTypeModal } from "../modals/AssignNoteTypeModal";
@@ -10,7 +10,7 @@ import { TypedNoteFieldsModal } from "../modals/TypedNoteFieldsModal";
 /** Assign the active note to a chosen note type, with remembered metadata and location options. */
 export async function assignNoteType(
     app: App,
-    settings: TypedNoteWorkflowsSettings,
+    settings: WorkflowObjectsSettings,
     noteTypeService: NoteTypeService,
     frontmatterService: FrontmatterService,
     saveOptions: (options: NoteTypeAssignmentOptions) => Promise<void>
@@ -42,7 +42,7 @@ export async function assignNoteType(
         if (!prepared) return;
         new Notice(`Assigned to "${options.targetNoteType}": added ${prepared.added}, removed ${prepared.removed}. ${file.path}`);
     } catch (error) {
-        console.error("Typed Note Workflows: Error assigning note type", error);
+        console.error("Workflow Objects: Error assigning note type", error);
         const message = error instanceof Error ? error.message : String(error);
         new Notice(`Could not assign note type: ${message}`);
     }

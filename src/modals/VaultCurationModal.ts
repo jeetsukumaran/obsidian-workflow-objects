@@ -1,5 +1,5 @@
 import { App, Modal, Setting, TFolder } from "obsidian";
-import { TypedNoteWorkflowsSettings } from "../types";
+import { WorkflowObjectsSettings } from "../types";
 
 /**
  * Options collected from the vault curation modal
@@ -35,7 +35,7 @@ export class VaultCurationModal extends Modal {
 
     constructor(
         app: App,
-        private settings: TypedNoteWorkflowsSettings,
+        private settings: WorkflowObjectsSettings,
         defaults?: Partial<VaultCurationOptions>
     ) {
         super(app);
@@ -72,7 +72,7 @@ export class VaultCurationModal extends Modal {
                     .setValue(this.options.directory);
 
                 // Attach a datalist for autocomplete
-                const listId = "tnw-vault-folder-list";
+                const listId = "wo-vault-folder-list";
                 const datalist = text.inputEl.createEl("datalist" as keyof HTMLElementTagNameMap);
                 datalist.id = listId;
                 for (const name of folderNames) {

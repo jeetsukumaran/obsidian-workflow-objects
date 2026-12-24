@@ -1,5 +1,5 @@
 import { App, Notice, TFile } from "obsidian";
-import { TypedNoteWorkflowsSettings } from "../types";
+import { WorkflowObjectsSettings } from "../types";
 import { NoteTypeService } from "../services/NoteTypeService";
 import { SuggesterModal, StringSuggesterModal } from "../modals";
 import {
@@ -13,7 +13,7 @@ import {
  */
 export async function navigate(
     app: App,
-    settings: TypedNoteWorkflowsSettings,
+    settings: WorkflowObjectsSettings,
     noteTypeService: NoteTypeService,
     direction: 1 | -1
 ): Promise<void> {
@@ -54,7 +54,7 @@ export async function navigate(
  */
 export async function navigateNext(
     app: App,
-    settings: TypedNoteWorkflowsSettings,
+    settings: WorkflowObjectsSettings,
     noteTypeService: NoteTypeService
 ): Promise<void> {
     return navigate(app, settings, noteTypeService, 1);
@@ -65,7 +65,7 @@ export async function navigateNext(
  */
 export async function navigatePrevious(
     app: App,
-    settings: TypedNoteWorkflowsSettings,
+    settings: WorkflowObjectsSettings,
     noteTypeService: NoteTypeService
 ): Promise<void> {
     return navigate(app, settings, noteTypeService, -1);
@@ -76,7 +76,7 @@ export async function navigatePrevious(
  */
 export async function openTypedNote(
     app: App,
-    settings: TypedNoteWorkflowsSettings,
+    settings: WorkflowObjectsSettings,
     noteTypeService: NoteTypeService
 ): Promise<void> {
     const noteTypeNames = noteTypeService.getAvailableNoteTypeNames();
